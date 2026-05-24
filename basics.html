@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blockbench 3D Academy — Основы моделирования</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f4f8;
+            color: #1a2a3a;
+            line-height: 1.5;
+        }
+        .site-header {
+            background: linear-gradient(135deg, #1a2a3a 0%, #0f1a24 100%);
+            color: white;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .header-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .logo h1 {
+            font-size: 1.4rem;
+        }
+        .logo p {
+            font-size: 0.8rem;
+            color: #9bb7d4;
+        }
+        .nav a {
+            color: #e0edf5;
+            text-decoration: none;
+            margin-left: 1.5rem;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        .nav a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+        .nav a.active {
+            color: #ffd966;
+            text-decoration: underline;
+        }
+        @media (max-width: 700px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            .nav a {
+                margin: 0 0.75rem;
+            }
+        }
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        .section-title {
+            font-size: 2.2rem;
+            color: #1f4e6e;
+            border-left: 6px solid #3a7ca5;
+            padding-left: 1rem;
+            margin-bottom: 1rem;
+        }
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: #4a627a;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid #cbdbe2;
+            padding-bottom: 0.75rem;
+        }
+        .lessons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+        .lesson-card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: transform 0.2s;
+            border: 1px solid #e2e8f0;
+        }
+        .lesson-card:hover {
+            transform: translateY(-4px);
+        }
+        .lesson-icon {
+            font-size: 2rem;
+            margin-bottom: 0.75rem;
+        }
+        .lesson-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #1f4e6e;
+            margin-bottom: 0.5rem;
+        }
+        .lesson-desc {
+            color: #2c3e4e;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+        .lesson-link {
+            color: #3a7ca5;
+            font-weight: 600;
+            text-decoration: none;
+            background: #eef4fc;
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            display: inline-block;
+        }
+        .lesson-link:hover {
+            background: #3a7ca5;
+            color: white;
+        }
+        .full-lesson {
+            background: white;
+            border-radius: 24px;
+            padding: 2rem;
+            margin-top: 2rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            scroll-margin-top: 90px;
+        }
+        .article-header {
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .article-header h2 {
+            font-size: 1.8rem;
+            color: #0f2c3b;
+        }
+        .article-step {
+            margin: 1.5rem 0;
+            padding-left: 1rem;
+            border-left: 3px solid #3a7ca5;
+        }
+        .article-step h3 {
+            font-size: 1.2rem;
+            color: #1f4e6e;
+            margin-bottom: 0.5rem;
+        }
+        .tip-box {
+            background: #eef4fc;
+            padding: 1rem;
+            border-radius: 16px;
+            margin: 1rem 0;
+            border-left: 4px solid #3a7ca5;
+        }
+        .code-example {
+            background: #1e2a36;
+            color: #e0f2fe;
+            padding: 0.8rem 1rem;
+            border-radius: 12px;
+            font-family: monospace;
+            font-size: 0.9rem;
+            margin: 1rem 0;
+        }
+        .back-to-top {
+            display: inline-block;
+            margin-top: 1rem;
+            color: #3a7ca5;
+            text-decoration: none;
+        }
+        .back-to-top:hover {
+            text-decoration: underline;
+        }
+        .next-steps {
+            background: #eaf4e8;
+            padding: 1rem 1.5rem;
+            border-radius: 20px;
+            margin-top: 2rem;
+        }
+        .hotkeys {
+            background: #fafafc;
+            border-radius: 24px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+        .hotkeys ul {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            list-style: none;
+            margin-top: 1rem;
+        }
+        .hotkeys li {
+            background: #eef2f7;
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+            gap: 1rem;
+        }
+        .nav-btn {
+            background: #3a7ca5;
+            color: white;
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+        .nav-btn:hover {
+            background: #2c5f82;
+        }
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: #e4eaf1;
+            margin-top: 2rem;
+            font-size: 0.85rem;
+            color: #2c4c6e;
+        }
+    </style>
+</head>
+<body>
+
+<header class="site-header">
+    <div class="header-container">
+        <div class="logo">
+            <h1>📘 Blockbench 3D Academy</h1>
+            <p>Создание и обработка 3D-моделей • Обучение с нуля</p>
+        </div>
+        <nav class="nav">
+            <a href="index.html">Главная</a>
+            <a href="basics.html" class="active">Основы</a>
+            <a href="setup.html">Настройка</a>
+            <a href="java.html">Конвертация в Java</a>
+            <a href="editing.html">Обработка</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <div class="section-title">🧱 Основы моделирования в Blockbench</div>
+    <div class="section-subtitle">
+        Изучите всё необходимое для создания первых 3D-моделей: интерфейс, кубы, кости, навигация и практический пример.
+    </div>
+
+    <div class="lessons-grid">
+        <div class="lesson-card">
+            <div class="lesson-icon">🎯</div>
+            <div class="lesson-title">1. Навигация и интерфейс</div>
+            <div class="lesson-desc">Управление камерой, три режима, панели инструментов и UV-редактор.</div>
+            <a href="#lesson-interface" class="lesson-link">Читать →</a>
+            </div>
+        <div class="lesson-card">
+            <div class="lesson-icon">🧩</div>
+            <div class="lesson-title">2. Работа с кубами</div>
+            <div class="lesson-desc">Добавление, масштабирование, перемещение, вращение.</div>
+            <a href="#lesson-cubes" class="lesson-link">Читать →</a>
+        </div>
+        <div class="lesson-card">
+            <div class="lesson-icon">🦴</div>
+            <div class="lesson-title">3. Кости и иерархия</div>
+            <div class="lesson-desc">Создание скелета модели, точки поворота для анимации.</div>
+            <a href="#lesson-bones" class="lesson-link">Читать →</a>
+        </div>
+        <div class="lesson-card">
+            <div class="lesson-icon">🛠️</div>
+            <div class="lesson-title">4. Инструменты трансформации</div>
+            <div class="lesson-desc">Move, Resize, Rotate, Pivot Tool. Симметричное моделирование.</div>
+            <a href="#lesson-transform" class="lesson-link">Читать →</a>
+        </div>
+    </div>
+
+    <div id="lesson-interface" class="full-lesson">
+        <div class="article-header"><h2>🎯 Урок 1. Навигация и интерфейс Blockbench</h2></div>
+        <div class="article-step"><h3>Управление камерой</h3><p><strong>Правая кнопка мыши + перетаскивание</strong> — вращение. <strong>Левая кнопка + перетаскивание</strong> — перемещение. <strong>Колёсико мыши</strong> — масштаб.</p></div>
+        <div class="article-step"><h3>Три режима</h3><p><strong>Edit</strong> — создание формы. <strong>Paint</strong> — текстурирование. <strong>Animate</strong> — анимация.</p></div>
+        <div class="article-step"><h3>Основные панели</h3><p><strong>Outliner</strong> — список кубов и костей. <strong>UV Editor</strong> — работа с текстурами.</p></div>
+        <a href="#basics-top" class="back-to-top">← Вернуться к списку уроков</a>
+    </div>
+
+    <div id="lesson-cubes" class="full-lesson">
+        <div class="article-header"><h2>🧩 Урок 2. Работа с кубами</h2></div>
+        <div class="article-step"><h3>Добавление куба</h3><p>Кнопка <strong>Add Cube</strong> или <strong>Edit → Add Cube</strong>.</p></div>
+        <div class="article-step"><h3>Трансформация</h3><p><strong>Move Tool (W)</strong> — перемещение. <strong>Resize Tool (E)</strong> — изменение размера. <strong>Rotate Tool (R)</strong> — вращение.</p></div>
+        <div class="tip-box">💡 Точное позиционирование: Shift — шаг 0.25, Ctrl — шаг 0.1.</div>
+        <a href="#basics-top" class="back-to-top">← Вернуться к списку уроков</a>
+    </div>
+
+    <div id="lesson-bones" class="full-lesson">
+        <div class="article-header"><h2>🦴 Урок 3. Кости и иерархия</h2></div>
+        <div class="article-step"><h3>Зачем нужны кости</h3><p>Кости — скелет модели. Анимировать можно только кости.</p></div>
+        <div class="article-step"><h3>Создание иерархии</h3><p>Add Group → назвать кость → перетащить кубы внутрь.</p></div>
+        <div class="article-step"><h3>Точки поворота</h3><p>Pivot Tool (T) — перемещение центра вращения.</p></div>
+        <a href="#basics-top" class="back-to-top">← Вернуться к списку уроков</a>
+    </div>
+
+    <div id="lesson-transform" class="full-lesson">
+        <div class="article-header"><h2>🛠️ Урок 4. Инструменты трансформации</h2></div>
+        <div class="article-step"><h3>Горячие клавиши</h3><p><strong>W</strong> — Move, <strong>E</strong> — Resize, <strong>R</strong> — Rotate.</p></div>
+        <div class="article-step"><h3>Зеркалирование</h3><p>Выделите деталь → <strong>Transform → Flip → X</strong> — создаст зеркальную копию.</p></div>
+        <a href="#basics-top" class="back-to-top">← Вернуться к списку уроков</a>
+    </div>
+
+    <div class="full-lesson">
+        <div class="article-header"><h2>📌 Практический пример: «Кубик с ушами»</h2></div>
+        <div class="article-step"><h3>Шаг 1. Создаём проект</h3><p>Generic Model → тело 16×16×16.</p></div>
+<div class="article-step"><h3>Шаг 2. Добавляем уши</h3><p>Два куба 6×8×6 по бокам.</p></div>
+        <div class="article-step"><h3>Шаг 3. Создаём кости</h3><p>body, left_ear, right_ear. Уши вложить в body.</p></div>
+        <div class="article-step"><h3>Шаг 4. Сохраняем</h3><p>File → Save Project (.bbproject).</p></div>
+        <div class="next-steps"><strong>🚀 Что дальше?</strong> Переходите к разделу <a href="setup.html" style="color:#1f4e6e;">«Настройка модели»</a>.</div>
+        <a href="#basics-top" class="back-to-top">← Вернуться к списку уроков</a>
+    </div>
+
+    <div class="hotkeys">
+        <h3>⚡️ Горячие клавиши</h3>
+        <ul><li><strong>W</strong> — Move</li><li><strong>E</strong> — Resize</li><li><strong>R</strong> — Rotate</li><li><strong>T</strong> — Pivot</li><li><strong>Ctrl+D</strong> — дублировать</li><li><strong>Ctrl+Z/Y</strong> — отмена/повтор</li></ul>
+    </div>
+
+    <div class="nav-buttons">
+        <a href="index.html" class="nav-btn">← На главную</a>
+        <a href="setup.html" class="nav-btn">К разделу «Настройка» →</a>
+    </div>
+</main>
+
+<footer>
+    <p>Проект Кузнецова Данила Александровича • Образовательный сайт по Blockbench • Практика-ориентированный проект</p>
+    <p>Руководитель: Махнёв Александр Анатольевич</p>
+</footer>
+
+</body>
+</html>

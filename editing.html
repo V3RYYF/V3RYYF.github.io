@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blockbench 3D Academy — Обработка и редактирование</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f4f8; color: #1a2a3a; line-height: 1.5; }
+        .site-header { background: linear-gradient(135deg, #1a2a3a 0%, #0f1a24 100%); color: white; padding: 1rem 2rem; position: sticky; top: 0; z-index: 100; }
+        .header-container { max-width: 1300px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+        .logo h1 { font-size: 1.4rem; }
+        .logo p { font-size: 0.8rem; color: #9bb7d4; }
+        .nav a { color: #e0edf5; text-decoration: none; margin-left: 1.5rem; font-weight: 500; }
+        .nav a:hover { color: white; text-decoration: underline; }
+        .nav a.active { color: #ffd966; text-decoration: underline; }
+        @media (max-width: 700px) { .header-container { flex-direction: column; text-align: center; } .nav a { margin: 0 0.75rem; } }
+        .container { max-width: 1300px; margin: 0 auto; padding: 2rem; }
+        .section-title { font-size: 2.2rem; color: #1f4e6e; border-left: 6px solid #3a7ca5; padding-left: 1rem; margin-bottom: 1rem; }
+        .section-subtitle { font-size: 1.1rem; color: #4a627a; margin-bottom: 2rem; border-bottom: 1px solid #cbdbe2; padding-bottom: 0.75rem; }
+        .lessons-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; margin-bottom: 2.5rem; }
+        .lesson-card { background: white; border-radius: 20px; padding: 1.5rem; box-shadow: 0 4px 12px rgba(0,0,0,0.08); border: 1px solid #e2e8f0; }
+        .lesson-icon { font-size: 2rem; margin-bottom: 0.75rem; }
+        .lesson-title { font-size: 1.3rem; font-weight: 700; color: #1f4e6e; margin-bottom: 0.5rem; }
+        .lesson-desc { color: #2c3e4e; margin-bottom: 1rem; }
+        .lesson-link { color: #3a7ca5; font-weight: 600; text-decoration: none; background: #eef4fc; padding: 0.3rem 1rem; border-radius: 30px; display: inline-block; }
+        .lesson-link:hover { background: #3a7ca5; color: white; }
+        .full-lesson { background: white; border-radius: 24px; padding: 2rem; margin-top: 2rem; scroll-margin-top: 90px; }
+        .article-header { border-bottom: 2px solid #e2e8f0; padding-bottom: 1rem; margin-bottom: 1.5rem; }
+        .article-header h2 { font-size: 1.8rem; color: #0f2c3b; }
+        .article-step { margin: 1.5rem 0; padding-left: 1rem; border-left: 3px solid #3a7ca5; }
+        .article-step h3 { font-size: 1.2rem; color: #1f4e6e; margin-bottom: 0.5rem; }
+        .tip-box { background: #eef4fc; padding: 1rem; border-radius: 16px; margin: 1rem 0; border-left: 4px solid #3a7ca5; }
+        .warning-box { background: #fff3e0; padding: 1rem; border-radius: 16px; margin: 1rem 0; border-left: 4px solid #e6a017; }
+        .hotkeys { background: #fafafc; border-radius: 24px; padding: 1.5rem; margin-top: 2rem; }
+        .hotkeys ul { display: flex; flex-wrap: wrap; gap: 1rem; list-style: none; margin-top: 1rem; }
+        .hotkeys li { background: #eef2f7; padding: 0.4rem 1rem; border-radius: 40px; }
+        .back-to-top { display: inline-block; margin-top: 1rem; color: #3a7ca5; text-decoration: none; }
+        .nav-buttons { display: flex; justify-content: space-between; margin-top: 2rem; gap: 1rem; }
+        .nav-btn { background: #3a7ca5; color: white; padding: 0.6rem 1.5rem; border-radius: 40px; text-decoration: none; }
+        .nav-btn:hover { background: #2c5f82; }
+        footer { text-align: center; padding: 2rem; background: #e4eaf1; margin-top: 2rem; font-size: 0.85rem; color: #2c4c6e; }
+    </style>
+</head>
+<body>
+                                    <header class="site-header">
+    <div class="header-container">
+        <div class="logo"><h1>📘 Blockbench 3D Academy</h1><p>Создание и обработка 3D-моделей</p></div>
+        <nav class="nav">
+            <a href="index.html">Главная</a>
+            <a href="basics.html">Основы</a>
+            <a href="setup.html">Настройка</a>
+            <a href="java.html">Конвертация в Java</a>
+            <a href="editing.html" class="active">Обработка</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <div class="section-title">🛠️ Обработка и редактирование 3D-модели</div>
+    <div class="section-subtitle">Анимация, импорт/экспорт форматов, плагины, работа с чужими моделями.</div>
+
+    <div class="lessons-grid">
+        <div class="lesson-card"><div class="lesson-icon">🎬</div><div class="lesson-title">1. Анимация</div><div class="lesson-desc">Ключевые кадры, цикличная анимация.</div><a href="#lesson-animation" class="lesson-link">Читать →</a></div>
+        <div class="lesson-card"><div class="lesson-icon">🔄</div><div class="lesson-title">2. Импорт/экспорт</div><div class="lesson-desc">OBJ, GLTF, STL для 3D-печати.</div><a href="#lesson-formats" class="lesson-link">Читать →</a></div>
+        <div class="lesson-card"><div class="lesson-icon">🔌</div><div class="lesson-title">3. Плагины</div><div class="lesson-desc">Plugin Manager, полезные расширения.</div><a href="#lesson-plugins" class="lesson-link">Читать →</a></div>
+        <div class="lesson-card"><div class="lesson-icon">📁</div><div class="lesson-title">4. Готовые модели</div><div class="lesson-desc">Импорт, кастомизация чужих моделей.</div><a href="#lesson-ready" class="lesson-link">Читать →</a></div>
+    </div>
+
+    <div id="lesson-animation" class="full-lesson">
+        <div class="article-header"><h2>🎬 Урок 1. Создание анимации</h2></div>
+        <div class="article-step"><h3>Режим Animate</h3><p>Переключитесь на вкладку Animate. Выберите кость, переместите ползунок времени, измените поворот — ключевой кадр создастся автоматически.</p></div>
+        <div class="tip-box">Loop — зациклить анимацию (для ходьбы).</div>
+        <a href="#" class="back-to-top" onclick="window.location.hash=''; window.scrollTo(0, document.querySelector('.container').offsetTop - 100); return false;">← Вернуться к списку уроков</a>
+    </div>
+
+    <div id="lesson-formats" class="full-lesson">
+        <div class="article-header"><h2>🔄 Урок 2. Импорт и экспорт форматов</h2></div>
+        <div class="article-step"><h3>OBJ, GLTF, STL</h3><p>Файл → Export → выберите формат. STL подходит для 3D-печати.</p></div>
+        <div class="warning-box">Для 3D-печати проверьте модель на полости.</div>
+        <a href="#" class="back-to-top" onclick="window.location.hash=''; window.scrollTo(0, document.querySelector('.container').offsetTop - 100); return false;">← Вернуться к списку уроков</a>
+    </div>
+
+    <div id="lesson-plugins" class="full-lesson">
+        <div class="article-header"><h2>🔌 Урок 3. Плагины и расширения</h2></div>
+        <div class="article-step"><h3>Plugin Manager</h3><p>Plugin → Plugin Manager. Установите Animation Exporter, Pivot Panel, Mesh Exporter.</p></div>
+        <a href="#" class="back-to-top" onclick="window.location.hash=''; window.scrollTo(0, document.querySelector('.container').offsetTop - 100); return false;">← Вернуться к списку уроков</a>
+    </div>
+
+    <div id="lesson-ready" class="full-lesson">
+        <div class="article-header"><h2>📁 Урок 4. Работа с готовыми моделями</h2></div>
+        <div class="article-step"><h3>Импорт из Minecraft</h3><p>File → Import → Minecraft Model. Выберите JSON-файл модели.</p></div>
+        <div class="tip-box">Сайты: Planet Minecraft, Skindex — тысячи моделей для обучения.</div>
+        <a href="#" class="back-to-top" onclick="window.location.hash=''; window.scrollTo(0, document.querySelector('.container').offsetTop - 100); return false;">← Вернуться к списку уроков</a>
+    </div>
+                                <div class="hotkeys">
+        <h3>⚡ Шпаргалка: обработка и редактирование</h3>
+        <ul><li><strong>Animate</strong> — режим анимации</li><li><strong>Loop</strong> — зациклить анимацию</li><li><strong>OBJ/GLTF/STL</strong> — форматы экспорта</li><li><strong>Plugin Manager</strong> — установка плагинов</li></ul>
+    </div>
+
+    <div class="nav-buttons">
+        <a href="java.html" class="nav-btn">← Конвертация в Java</a>
+        <a href="index.html" class="nav-btn">На главную →</a>
+    </div>
+</main>
+
+<footer>
+    <p>Проект Кузнецова Данила Александровича • Образовательный сайт по Blockbench</p>
+    <p>Руководитель: Махнёв Александр Анатольевич</p>
+</footer>
+</body>
+</html>

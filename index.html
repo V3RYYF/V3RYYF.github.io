@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Blockbench 3D — обучение созданию и обработке моделей</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f7fb;
+        }
+
+        /* ========== ШАПКА САЙТА (HEADER) ========== */
+        .site-header {
+            background: linear-gradient(135deg, #1a2a3a 0%, #0f1a24 100%);
+            color: #ffffff;
+            padding: 1rem 2rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        /* Логотип и название */
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+            background: rgba(255, 255, 255, 0.15);
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            backdrop-filter: blur(4px);
+        }
+
+        .site-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            line-height: 1.2;
+        }
+
+        .site-title span {
+            font-weight: 400;
+            font-size: 0.85rem;
+            color: #9bb7d4;
+            display: block;
+            margin-top: 4px;
+        }
+
+        /* Навигационное меню */
+        .main-nav ul {
+            display: flex;
+            flex-wrap: wrap;
+            list-style: none;
+            gap: 0.25rem;
+        }
+
+        .main-nav a {
+            color: #e0edf5;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+            display: inline-block;
+        }
+
+        .main-nav a:hover {
+            background-color: #2c4c6e;
+            color: white;
+        }
+
+        /* Активная страница (демонстрационно, можно подсветить) */
+        .main-nav a.active {
+            background-color: #3a6b8f;
+            color: white;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+
+        /* Блок с поиском */
+        .search-block {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 40px;
+            padding: 0.2rem 0.2rem 0.2rem 1rem;
+            backdrop-filter: blur(4px);
+        }
+
+        .search-input {
+            background: transparent;
+            border: none;
+            padding: 0.5rem 0.2rem;
+            color: white;
+            font-size: 0.9rem;
+            width: 170px;
+            outline: none;
+        }
+
+        .search-input::placeholder {
+            color: #b0c7db;
+        }
+
+        .search-btn {
+            background: #3a7ca5;
+            border: none;
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+
+        .search-btn:hover {
+            background: #2c5f82;
+        }
+
+        /* Адаптивность для планшетов и телефонов */
+        @media (max-width: 850px) {
+            .site-header {
+                padding: 0.8rem 1.2rem;
+            }
+            .header-container {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .logo-area {
+                justify-content: center;
+            }
+            .main-nav ul {
+                justify-content: center;
+            }
+            .search-block {
+                justify-content: center;
+                width: 100%;
+                max-width: 280px;
+                margin: 0 auto;
+            }
+            .search-input {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .site-title {
+                font-size: 1.1rem;
+            }
+            .main-nav a {
+                padding: 0.4rem 0.7rem;
+                font-size: 0.85rem;
+            }
+        }
+
+        /* Пример контента под шапкой (имитация) */
+        .demo-content {
+            max-width: 1300px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            font-family: 'Segoe UI', sans-serif;
+            color: #1e2f3c;
+        }
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.8rem;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.05);
+            margin-bottom: 1.5rem;
+        }
+        .card h2 {
+            color: #1f4e6e;
+            margin-bottom: 0.75rem;
+        }
+        hr {
+            margin: 1rem 0;
+            border: none;
+            height: 1px;
+            background: #ddd;
+        }
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #6c7a89;
+            font-size: 0.8rem;
+            border-top: 1px solid #dfe6ed;
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===================== ШАПКА САЙТА ===================== -->
+<header class="site-header">
+    <div class="header-container">
+        
+        <!-- Логотип + название проекта (по паспорту) -->
+        <div class="logo-area">
+            <div class="logo-icon">🧊</div>
+            <div class="site-title">
+                Blockbench 3D Academy
+                <span>Создание и обработка 3D-моделей • Обучение с нуля</span>
+            </div>
+        </div>
+
+        <!-- Навигация: разделы, соответствующие содержанию статей -->
+        <nav class="main-nav" aria-label="Главное меню">
+            <ul>
+                <li><a href="#" class="active">Главная</a></li>
+                <li><a href="#">Основы моделирования</a></li>
+                <li><a href="#">Настройка модели</a></li>
+                <li><a href="#">Конвертация в Java</a></li>
+                <li><a href="#">Обработка / Редактирование</a></li>
+            </ul>
+        </nav>
+
+        <!-- Поиск по статьям (JavaScript-интерактив) -->
+        <div class="search-block">
+            <input type="text" class="search-input" placeholder="Поиск по статьям...">
+            <button class="search-btn" aria-label="Искать">🔍 Найти</button>
+        </div>
+    </div>
+</header>
+
+<!-- Небольшой демонстрационный контент, чтобы показать, как шапка смотрится -->
+<main class="demo-content">
+    <div class="card">
+        <h2>📘 Сайт образовательных статей по Blockbench</h2>
+        <p><strong>По паспорту проекта:</strong> цель — обучить пользователей созданию и обработке 3D-модели в программе Blockbench, предоставив полезные и информативные статьи.</p>
+        <p>Разделы сайта: <strong>«Основы моделирования», «Настройка моделей», «Конвертация в Java-формат», «Обработка и редактирование»</strong> — для последовательного освоения материала.</p>
+        <hr>
+        <p>✨ <strong>Главная функция сайта</strong> — раздел конвертации 3D-модели в Java-формат (задача №2 паспорта). Инструкции, скриншоты, пошаговые гайды.</p>
+        <p>🎨 Технологии: HTML5, CSS3, JavaScript. Адаптивный дизайн ➕ удобная навигация.</p>
+        </div>
+    <div class="card">
+        <h2>🖥️ Программа Blockbench</h2>
+        <p>Бесплатный редактор для low‑poly и пиксельных 3D-моделей. Три режима: <strong>Edit (форма), Paint (текстуры), Animate (анимация)</strong>. Идеален для Minecraft-моддинга и инди-игр.</p>
+        <p><strong>Ключевой этап обучения на сайте:</strong> настройка модели, корректировка UV, оптимизация и подготовка к экспорту в Java-формат.</p>
+    </div>
+</main>
+
+<footer>
+    <p>Проект Кузнецова Данила Александровича • Руководитель: Махнёв А.А. • Сайт обучающих статей по Blockbench</p>
+    <p style="margin-top: 0.4rem;">Практика-ориентированный проект — решение проблемы нехватки качественных материалов по 3D-моделированию</p>
+</footer>
+
+<!-- Простейший скрипт для имитации поиска (по желанию) — чисто для демонстрации интерактива -->
+<script>
+    const searchBtn = document.querySelector('.search-btn');
+    const searchInput = document.querySelector('.search-input');
+    if(searchBtn) {
+        searchBtn.addEventListener('click', function() {
+            let query = searchInput.value.trim();
+            if(query === "") {
+                alert("🔎 Введите запрос для поиска по статьям (Основы, Настройка, Java-конвертация...).");
+            } else {
+                alert("🔍 Поиск по сайту: \"" + query + "\"\n(функция поиска будет доступна в полной версии)");
+            }
+        });
+    }
+</script>
+
+</body>
+</html>
+.project-info {
+            background: white;
+            border-radius: 24px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            border: 1px solid #e2e8f0;
+        }
+        .project-info p {
+            margin: 0.5rem 0;
+        }
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: #e4eaf1;
+            margin-top: 2rem;
+            font-size: 0.85rem;
+            color: #2c4c6e;
+        }
+    </style>
+</head>
+<body>
+
+<header class="site-header">
+    <div class="header-container">
+        <div class="logo">
+            <h1>📘 Blockbench 3D Academy</h1>
+            <p>Создание и обработка 3D-моделей • Обучение с нуля</p>
+        </div>
+        <nav class="nav">
+            <a href="index.html" class="active">Главная</a>
+            <a href="basics.html">Основы</a>
+            <a href="setup.html">Настройка</a>
+            <a href="java.html">Конвертация в Java</a>
+            <a href="editing.html">Обработка</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <div class="hero">
+        <h1>🎓 Освойте 3D-моделирование в Blockbench</h1>
+        <p>Бесплатные обучающие статьи по созданию, настройке, конвертации и обработке 3D-моделей</p>
+        <a href="basics.html" class="hero-btn">Начать обучение →</a>
+    </div>
+
+    <div class="features">
+        <div class="feature-card">
+            <div class="feature-icon">🧱</div>
+            <h3>Основы моделирования</h3>
+            <p>Кубы, кости, иерархия, навигация — всё для старта.</p>
+            <a href="basics.html">Перейти к разделу →</a>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🎨</div>
+            <h3>Настройка модели</h3>
+            <p>Текстуры, UV-маппинг, материалы, оптимизация.</p>
+            <a href="setup.html">Перейти к разделу →</a>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">☕️</div>
+            <h3>Конвертация в Java</h3>
+            <p>Экспорт в Minecraft Java Edition и другие форматы.</p>
+            <a href="java.html">Перейти к разделу →</a>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🛠️</div>
+            <h3>Обработка и редактирование</h3>
+            <p>Анимация, плагины, работа с готовыми моделями.</p>
+            <a href="editing.html">Перейти к разделу →</a>
+        </div>
+    </div>
+
+    <div class="project-info">
+        <h3>📋 О проекте</h3>
+        <p><strong>Название проекта:</strong> Сайт обучению создания и обработке 3D-модели в программе Blockbench.</p>
+        <p><strong>Автор:</strong> Кузнецов Данил Александрович</p>
+        <p><strong>Руководитель:</strong> Махнёв Александр Анатольевич</p>
+        <p><strong>Тип проекта:</strong> Практика-ориентирование</p>
+        <p><strong>Проблема:</strong> Некоторые люди могут столкнуться с трудностями в создании 3D-модели с помощью программы Blockbench, так как она имеет множество функций. Недостаток качественных и простых в освоении образовательных материалов по этой теме создает проблему для таких пользователей.</p>
+        <p><strong>Цель проекта:</strong> Обучить пользователей созданию и обработке 3D-модели в программе Blockbench, предоставив полезные и информативные статьи на сайте.</p>
+        <p><strong>Результат:</strong> Сайт образовательных статей по работе с программой Blockbench.</p>
+    </div>
+</main>
+
+<footer>
+    <p>Проект Кузнецова Данила Александровича • Образовательный сайт по Blockbench • Практика-ориентированный проект</p>
+    <p>Руководитель: Махнёв Александр Анатольевич</p>
+</footer>
+
+</body>
+</html>

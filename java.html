@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blockbench 3D Academy — Конвертация в Java</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f4f8; color: #1a2a3a; line-height: 1.5; }
+        .site-header { background: linear-gradient(135deg, #1a2a3a 0%, #0f1a24 100%); color: white; padding: 1rem 2rem; position: sticky; top: 0; z-index: 100; }
+        .header-container { max-width: 1300px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+        .logo h1 { font-size: 1.4rem; }
+        .logo p { font-size: 0.8rem; color: #9bb7d4; }
+        .nav a { color: #e0edf5; text-decoration: none; margin-left: 1.5rem; font-weight: 500; }
+        .nav a:hover { color: white; text-decoration: underline; }
+        .nav a.active { color: #ffd966; text-decoration: underline; }
+        @media (max-width: 700px) { .header-container { flex-direction: column; text-align: center; } .nav a { margin: 0 0.75rem; } }
+        .container { max-width: 1300px; margin: 0 auto; padding: 2rem; }
+        .section-title { font-size: 2.2rem; color: #1f4e6e; border-left: 6px solid #3a7ca5; padding-left: 1rem; margin-bottom: 1rem; }
+        .section-subtitle { font-size: 1.1rem; color: #4a627a; margin-bottom: 2rem; border-bottom: 1px solid #cbdbe2; padding-bottom: 0.75rem; }
+        .lessons-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; margin-bottom: 2.5rem; }
+        .lesson-card { background: white; border-radius: 20px; padding: 1.5rem; box-shadow: 0 4px 12px rgba(0,0,0,0.08); border: 1px solid #e2e8f0; }
+        .lesson-icon { font-size: 2rem; margin-bottom: 0.75rem; }
+        .lesson-title { font-size: 1.3rem; font-weight: 700; color: #1f4e6e; margin-bottom: 0.5rem; }
+        .lesson-desc { color: #2c3e4e; margin-bottom: 1rem; }
+        .lesson-link { color: #3a7ca5; font-weight: 600; text-decoration: none; background: #eef4fc; padding: 0.3rem 1rem; border-radius: 30px; display: inline-block; }
+        .lesson-link:hover { background: #3a7ca5; color: white; }
+        .full-lesson { background: white; border-radius: 24px; padding: 2rem; margin-top: 2rem; scroll-margin-top: 90px; }
+        .article-header { border-bottom: 2px solid #e2e8f0; padding-bottom: 1rem; margin-bottom: 1.5rem; }
+        .article-header h2 { font-size: 1.8rem; color: #0f2c3b; }
+        .article-step { margin: 1.5rem 0; padding-left: 1rem; border-left: 3px solid #3a7ca5; }
+        .article-step h3 { font-size: 1.2rem; color: #1f4e6e; margin-bottom: 0.5rem; }
+        .tip-box { background: #eef4fc; padding: 1rem; border-radius: 16px; margin: 1rem 0; border-left: 4px solid #3a7ca5; }
+        .warning-box { background: #fff3e0; padding: 1rem; border-radius: 16px; margin: 1rem 0; border-left: 4px solid #e6a017; }
+        .code-example { background: #1e2a36; color: #e0f2fe; padding: 0.8rem 1rem; border-radius: 12px; font-family: monospace; margin: 1rem 0; }
+        .back-to-top { display: inline-block; margin-top: 1rem; color: #3a7ca5; text-decoration: none; }
+        .nav-buttons { display: flex; justify-content: space-between; margin-top: 2rem; gap: 1rem; }
+        .nav-btn { background: #3a7ca5; color: white; padding: 0.6rem 1.5rem; border-radius: 40px; text-decoration: none; }
+        .nav-btn:hover { background: #2c5f82; }
+        footer { text-align: center; padding: 2rem; background: #e4eaf1; margin-top: 2rem; font-size: 0.85rem; color: #2c4c6e; }
+    </style>
+</head>
+<body>
+
+<header class="site-header">
+    <div class="header-container">
+        <div class="logo"><h1>📘 Blockbench 3D Academy</h1><p>Создание и обработка 3D-моделей</p></div>
+        <nav class="nav">
+            <a href="index.html">Главная</a>
+            <a href="basics.html">Основы</a>
+            <a href="setup.html">Настройка</a>
+            <a href="java.html" class="active">Конвертация в Java</a>
+            <a href="editing.html">Обработка</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <div class="section-title">☕️ Конвертация 3D-модели в Java-формат</div>
+    <div class="section-subtitle">Экспорт для Minecraft Java Edition, настройка параметров.</div>
+
+    <div class="lessons-grid">
+        <div class="lesson-card"><div class="lesson-icon">📦</div><div class="lesson-title">1. Форматы экспорта</div><div class="lesson-desc">Java Block/Item vs Entity Model.</div><a href="#lesson-formats" class="lesson-link">Читать →</a></div>
+        <div class="lesson-card"><div class="lesson-icon">⚙️</div><div class="lesson-title">2. Настройка экспорта</div><div class="lesson-desc">Масштаб 0.625, оптимизация.</div><a href="#lesson-settings" class="lesson-link">Читать →</a></div>
+        <div class="lesson-card"><div class="lesson-icon">🗂️</div><div class="lesson-title">3. Интеграция</div><div class="lesson-desc">Структура папок ресурспака.</div><a href="#lesson-integration" class="lesson-link">Читать →</a></div>
+        <div class="lesson-card"><div class="lesson-icon">🔧</div><div class="lesson-title">4. Проверка и отладка</div><div class="lesson-desc">Validate Model, частые ошибки.</div><a href="#lesson-debug" class="lesson-link">Читать →</a></div>
+    </div>
+
+    <div id="lesson-formats" class="full-lesson">
+        <div class="article-header"><h2>📦 Урок 1. Форматы экспорта</h2></div>
+        <div class="article-step"><h3>Java Block/Item Model</h3><p>Для блоков и предметов. Файл → Export → Export Java Block/Item Model.</p></div>
+        <div class="article-step"><h3>Java Entity Model</h3><p>Для мобов с анимацией. Файл → Export → Export Java Entity Model.</p></div>
+        <a href="#" class="back-to-top" onclick="window.location.hash=''; window.scrollTo(0, document.querySelector('.container').offsetTop - 100); return false;">← Вернуться к списку уроков</a>
+    </div>
+
+    <div id="lesson-settings" class="full-lesson">
+        <div class="article-header"><h2>⚙️ Урок 2. Настройка параметров</h2></div>
+        <div class="tip-box">🔢 Scale = 0.625 (уменьшение в 1.6 раза для Minecraft).</div>
+        <div class="article-step"><h3>Оптимизация</h3><p>Включите Optimize для удаления невидимых граней.</p></div>
+        <a href="#" class="back-to-top" onclick="window.location.hash=''; window.scrollTo(0, document.querySelector('.container').offsetTop - 100); return false;">← Вернуться к списку уроков</a>
+    </div>
+
+    <div id="lesson-integration" class="full-lesson">
+        <div class="article-header"><h2>🗂️ Урок 3. Интеграция в Minecraft</h2></div>
+        <div class="code-example">assets/[mod_id]/models/item/ → model.json<br>assets/[mod_id]/textures/item/ → texture.png</div>
+        <div class="tip-box">F3+T — перезагрузка ресурсов в игре.</div>
+        <a href="#" class="back-to-top" onclick="window.location.hash=''; window.scrollTo(0, document.querySelector('.container').offsetTop - 100); return false;">← Вернуться к списку уроков</a>
+    </div>
+
+    <div id="lesson-debug" class="full-lesson">
+        <div class="article-header"><h2>🔧 Урок 4. Проверка и отладка</h2></div>
+        <div class="article-step"><h3>Validate Model</h3><p>Tools → Validate Model — покажет проблемы перед экспортом.</p></div>
+        <div class="warning-box">Частая ошибка: неправильный путь к текстуре в JSON.</div>
+        <a href="#" class="back-to-top" onclick="window.location.hash=''; window.scrollTo(0, document.querySelector('.container').offsetTop - 100); return false;">← Вернуться к списку уроков</a>
+    </div>
+<div class="nav-buttons">
+        <a href="setup.html" class="nav-btn">← Настройка модели</a>
+        <a href="editing.html" class="nav-btn">Обработка и редактирование →</a>
+    </div>
+</main>
+
+<footer>
+    <p>Проект Кузнецова Данила Александровича • Образовательный сайт по Blockbench</p>
+    <p>Руководитель: Махнёв Александр Анатольевич</p>
+</footer>
+</body>
+</html>
